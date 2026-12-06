@@ -1,0 +1,58 @@
+* {
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #ffffff;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+header a{
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+    text-decoration: none;
+}
+
+main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+article {
+    background: #ffffff;
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 32px;
+    margin: 24px 0;
+}
+
+#theme-toggle {
+    font: inherit;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid;
+    border-radius: 8px;
+}
+body.dark header a{
+    color: aliceblue;
+}
+body.dark {
+    background-color: rgb(71, 67, 67);
+    color: aliceblue;
+}
+
+body.dark article{
+    background-color: rgb(71, 67, 67);
+    color: aliceblue;
+}
