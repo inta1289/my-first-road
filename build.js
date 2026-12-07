@@ -15,4 +15,41 @@ function loadPosts() {
             };
         });
 }
-console.log(loadPosts());
+
+function render(template, values){
+    let result = template;
+    for(const [key, value] of Object.entries(values)){
+        result = result.replaceAll(`{{${key}}}`,value);
+    }
+    return result;
+}
+
+function styleCopy() {
+    fs.copyFileSync(`style.css`,`dist/style.css`);
+    fs.copyFileSync(`theme.js`,`dist/theme.js`);
+}
+
+function writePosts(posts) {
+    const template = fs.readFileSync(`templates/post.html`,`utf8`);
+    for (const post of posts) {
+        const html = render(template, {
+            root: `../../`,
+            title: post.title,
+            date: post.date,
+            body: post.body
+        });
+        
+        fs.mkdirSync(`dist/posts/${post.slug}`,{recursive: true});
+        fs.writeFileSync(`dist/posts/${post.slug}/index.html`,html);
+    }
+    
+}
+
+const posts = loadPosts();
+
+fs.rmSync("dist",{recursive: true, force: true});
+fs.mkdirSync("dist",{recursive: true});
+
+
+styleCopy();
+writePosts(posts);
