@@ -45,6 +45,22 @@ function writePosts(posts) {
     
 }
 
+function writeIndex(posts) {
+    const template = fs.readFileSync(`templates/index.html`,`utf8`);
+    
+    const list = [...posts].sort((a,b)=>b.date.localeCompare(a.date))
+        .map(post =>
+`<li><a href = "posts/${post.slug}/index.html">${post.title}</a><time datetime="${post.date}">${post.date}</time></li>`)
+        .join("\n");
+
+    const html = render(template, {
+        root: ``,
+        list: list
+    });
+
+    fs.writeFileSync(`dist/index.html`,html);
+}
+
 const posts = loadPosts();
 
 fs.rmSync("dist",{recursive: true, force: true});
@@ -53,3 +69,4 @@ fs.mkdirSync("dist",{recursive: true});
 
 styleCopy();
 writePosts(posts);
+writeIndex(posts);
