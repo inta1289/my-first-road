@@ -17,7 +17,7 @@ git : ignore
 
 build.js가 하는 일
 
-1. 내 폴더를 읽어온다.
+1. 내 폴더를 읽어온다. 
 2. 내 폴더 내에 있는 파일을 읽어온다.
 3. 지정한 폴더와 파일 내에 있는 자료를 정리한다.
 4. 정리한 자료를 바탕으로 새로운 폴더에 새로운 파일을 생성한다.
@@ -63,3 +63,16 @@ my-first-road                                              ----- 일단 필요�
 
 홈 - dist/index.html       ""
 글 - dist/posts/<슬러그>/index.html    ../../
+
+
+{
+    title: front matter의 title (그대로)
+    date: front matter의 date -> "YYYY-MM-DD" 문자열로
+    slug: file name에서 .md를 뺀 것
+    body: 본문(content) -> markedfh html
+}
+
+1~3 글 폴더를 읽고 정리한다 -> loadPosts()
+4. 글 페이지를 만든다 -> writePosts()
+5. 홈 목록을 만든다 -> writeIndex()
+6. CSS, JSS를 복사한다 -> copyAssets()
