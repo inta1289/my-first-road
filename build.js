@@ -30,35 +30,29 @@ function styleCopy() {
     fs.copyFileSync(`theme.js`,`dist/theme.js`); //이때 주소는 원본 파일의 위치이기에 ../이런거는 없음
 }
 
-function writePosts(posts) { //post 파일을 읽어와서 dist 파일에 내가 쓴 md 파일을 화면에 보이도록 함
-    const template = fs.readFileSync(`templates/post.html`,`utf8`); //template는 templates에 있는 post 파일을 읽어옴
-    for (const post of posts) { //파일에 있는 {{...}}로 둘러쌓이고 앞에 있는 key 값을 찾아 뒤에 있는 value 값으로 바꿈
-        const html = render(template, {
-            root: `../../`,
-            title: post.title,
-            date: post.date,
-            body: post.body
-        });
-        
-        fs.mkdirSync(`dist/posts/${post.slug}`,{recursive: true}); //dist 폴더 안에 새로운 폴더를 새롭게 만들어냄. posts 아래 slug의 이름을 가진 폴더
-        fs.writeFileSync(`dist/posts/${post.slug}/index.html`,html); //그 안에 index.html 파일을 만들어냄
+function writePage(templateName, outPath, values) {
+    const template = fs.readFileSync(`templates/${templateName}`,`utf8`);
+    const html = render(template,values);
+    fs.mkdirSync(outPath.slice(0,outPath.lastIndexOf("/")),{recursive: true});
+    fs.writeFileSync(outPath,html);
+}
+
+
+function writePosts(posts) {
+    for (const post of posts) {
+       writePage("post.html",`dist/posts/${post.slug}/index.html`, {
+        root: "../../", title: post.title, date: post.date, body: post.body
+       });
     }
 }
 
 function writeIndex(posts) {
-    const template = fs.readFileSync(`templates/index.html`,`utf8`);// templates의 index 파일을 읽어옴
-    
     const list = [...posts].sort((a,b)=>b.date.localeCompare(a.date)) // list는 posts는 위에서 정리한 md 파일들 이 안에 있는 date를 비교하여 정렬
         .map(post =>
 `<li><a href = "posts/${post.slug}/index.html">${post.title}</a><time datetime="${post.date}">${post.date}</time></li>`) // list에 지정한 양식을 새로 만들어냄
         .join("\n");
 
-    const html = render(template, { // render을 통해서 값들을 바꿈
-        root: ``, //index.html이 생성된 dist 폳더 안에 복사된 theme과 style이 있기에 "" 으로 바꿔줌
-        list: list //list는 위에서 정해진 방식으로 채워놓음. 이를 통해서 index 페이지에 목록이 보이게 됨
-    });
-
-    fs.writeFileSync(`dist/index.html`,html); // dist 폴더 안에 새롭게 index.html을 작성함
+    writePage("index.html", "dist/index.html", { root: "", list });
 }
 
 const posts = loadPosts(); // posts에 loadPosts()를 넣어서 다른 함수에서도 넣어서 사용할 수 있음
