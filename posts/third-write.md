@@ -1,6 +1,7 @@
 ---
-title: 세 번째 글
-date: 2026-12-08
+title: 임시 글 테스트
+date: 2026-12-18
+draft: false
 ---
 
 ## 세 번째 글

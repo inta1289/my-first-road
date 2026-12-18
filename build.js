@@ -11,9 +11,10 @@ function loadPosts() {
                 title: data.title, // title은 data에 있는 것
                 date: data.date.toISOString().slice(0,10), // date도 data에 있는 것
                 slug: file.replace(/\.md$/,""), // slug는 파일의 이름에서 md만 제거한 것
-                body: marked(content) // body는 content를 marked를 통해서 마크다운 형식을 html 형식으로 바꿔줌
+                body: marked(content), // body는 content를 marked를 통해서 마크다운 형식을 html 형식으로 바꿔줌
+                draft: data.draft
             };
-        }); // loadPosts에는 이 정리된 정보가 담겨있음
+        }).filter(post=>post.draft!==true); // loadPosts에는 이 정리된 정보가 담겨있음
 }
 
 function render(template, values){
